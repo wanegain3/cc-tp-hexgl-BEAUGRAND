@@ -172,4 +172,37 @@
       });
     });
   });
+
+  const B = window.BRANDING;
+  QUnit.module("HexGL — branding ACME", function () {
+    QUnit.test("message d'accueil, libellé et nom conformes à la charte", function (assert) {
+      assert.ok(B, "branding.js chargé");
+      assert.strictEqual(B.welcome, "Bienvenue au ACME Racing Challenge");
+      assert.strictEqual(B.startLabel, "DÉMARRER LA COURSE");
+      assert.strictEqual(B.name, "ACME");
+    });
+    QUnit.test("toutes les couleurs appartiennent à la palette de la charte", function (assert) {
+      const palette = ["#08090D", "#7628FF", "#315BFF", "#00C4E8", "#FFFFFF", "#E6E8EE"];
+      Object.keys(B.colors).forEach(function (k) {
+        assert.true(palette.indexOf(B.colors[k].toUpperCase()) !== -1, k + " = " + B.colors[k]);
+      });
+    });
+    QUnit.test("applyColors pose une variable --brand-<clé> par couleur", function (assert) {
+      const posees = {};
+      B.applyColors({ style: { setProperty: function (n, v) { posees[n] = v; } } });
+      assert.strictEqual(posees["--brand-bg"], "#08090D");
+      assert.strictEqual(posees["--brand-primary"], "#7628FF");
+      assert.strictEqual(Object.keys(posees).length, Object.keys(B.colors).length);
+    });
+    QUnit.test("applyTexts remplit logo, message et bouton ; ignore les éléments absents", function (assert) {
+      const els = { "brand-logo": {}, "brand-welcome": {}, start: {} };
+      B.applyTexts({ getElementById: function (id) { return els[id] || null; } });
+      assert.strictEqual(els["brand-logo"].src, "branding/logo.png");
+      assert.strictEqual(els["brand-logo"].alt, "ACME");
+      assert.strictEqual(els["brand-welcome"].textContent, B.welcome);
+      assert.strictEqual(els.start.textContent, "DÉMARRER LA COURSE");
+      B.applyTexts({ getElementById: function () { return null; } });
+      assert.ok(true, "aucune erreur sans éléments");
+    });
+  });
 })();
