@@ -184,7 +184,12 @@
     QUnit.test("toutes les couleurs appartiennent à la palette de la charte", function (assert) {
       const palette = ["#08090D", "#7628FF", "#315BFF", "#00C4E8", "#FFFFFF", "#E6E8EE"];
       Object.keys(B.colors).forEach(function (k) {
-        assert.true(palette.indexOf(B.colors[k].toUpperCase()) !== -1, k + " = " + B.colors[k]);
+        // Un dégradé est valide si toutes les couleurs hexadécimales qu'il contient sont dans la palette.
+        const hexes = B.colors[k].match(/#[0-9a-fA-F]{6}/g) || [];
+        assert.true(hexes.length > 0, k + " contient au moins une couleur");
+        hexes.forEach(function (h) {
+          assert.true(palette.indexOf(h.toUpperCase()) !== -1, k + " = " + h);
+        });
       });
     });
     QUnit.test("applyColors pose une variable --brand-<clé> par couleur", function (assert) {
