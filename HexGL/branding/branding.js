@@ -38,6 +38,10 @@
     }
   };
 
+  // Dégradé de l'écran d'accueil, construit à partir de la palette (sombre -> violet -> bleu).
+  BRANDING.colors.bgGradient = "linear-gradient(160deg, " + BRANDING.colors.bg + " 0%, " +
+    BRANDING.colors.primary + " 55%, " + BRANDING.colors.secondary + " 100%)";
+
   global.BRANDING = BRANDING;
   // Chargé dans <head> : les couleurs sont posées avant le premier rendu.
   if (global.document && global.document.documentElement) {

@@ -2,7 +2,7 @@
    Chargé après css/multi.css. Aucune couleur en dur : tout vient de branding.js (--brand-*). */
 
 #step-1 #global {
-  background: var(--brand-bg);
+  background: var(--brand-bgGradient);
   animation: none;
 }
 
@@ -66,11 +66,11 @@
   border-radius: 999px;
   font-size: min(2.8rem, 8vw);
   white-space: nowrap;
-  color: var(--brand-text);
-  background: var(--brand-primary);
+  color: var(--brand-bg);
+  background: var(--brand-accent);
 }
 
 #step-1 #menu #start:hover {
-  color: var(--brand-text) !important;
-  background: var(--brand-secondary);
+  color: var(--brand-bg) !important;
+  background: var(--brand-surface);
 }
