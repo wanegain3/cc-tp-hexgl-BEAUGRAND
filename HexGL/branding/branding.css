@@ -1,0 +1,76 @@
+/* Surcharges ACME de l'écran d'accueil (#step-1) uniquement.
+   Chargé après css/multi.css. Aucune couleur en dur : tout vient de branding.js (--brand-*). */
+
+#step-1 #global {
+  background: var(--brand-bg);
+  animation: none;
+}
+
+#step-1 #title {
+  background: none;
+  animation: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+#step-1 #brand-logo-wrap {
+  background: var(--brand-logoBackdrop);
+  border-radius: 16px;
+  padding: 1.5vh 2vw;
+  line-height: 0;
+}
+
+/* Jamais de largeur ET hauteur fixes : le ratio du logo est toujours conservé. */
+#step-1 #brand-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(80vw, 480px);
+  max-height: 16vh;
+}
+
+#step-1 #brand-welcome {
+  margin: 0.6em 0 0;
+  padding: 0 4vw;
+  text-align: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 3.4vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--brand-text);
+}
+
+#step-1 #menu {
+  color: var(--brand-surface);
+}
+
+#step-1 #menu div {
+  background: none;
+  text-shadow: none;
+  transform: none;
+  -webkit-transform: none;
+}
+
+#step-1 #menu div:hover {
+  color: var(--brand-accent);
+  transform: none;
+  -webkit-transform: none;
+}
+
+#step-1 #menu #start {
+  display: inline-block;
+  margin: 0 0 0.3em;
+  padding: 0.2em 1.4em 0.1em;
+  border-radius: 999px;
+  font-size: min(2.8rem, 8vw);
+  white-space: nowrap;
+  color: var(--brand-text);
+  background: var(--brand-primary);
+}
+
+#step-1 #menu #start:hover {
+  color: var(--brand-text) !important;
+  background: var(--brand-secondary);
+}

@@ -15,6 +15,8 @@
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
     <link rel="stylesheet" href="css/multi.css" type="text/css" charset="utf-8">
     <link rel="stylesheet" href="css/fonts.css" type="text/css" charset="utf-8">
+    <link rel="stylesheet" href="branding/branding.css" type="text/css" charset="utf-8">
+    <script src="branding/branding.js"></script>
     <style>
       body {
         padding:0;
@@ -46,6 +48,8 @@
     <div id="step-1">
       <div id="global"></div>
       <div id="title">
+        <div id="brand-logo-wrap"><img id="brand-logo" alt=""></div>
+        <h1 id="brand-welcome"></h1>
       </div>
       <div id="menucontainer">
         <div id="menu">
@@ -84,6 +88,7 @@
     </div>
 
     <div id="leapinfo" style="display: none"></div>
+    <script>BRANDING.applyTexts(document);</script>
 
     <script src="libs/leap-0.4.1.min.js"></script>
     <script src="libs/Three.dev.js"></script>
