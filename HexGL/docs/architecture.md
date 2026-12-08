@@ -1,4 +1,4 @@
-# HexGL — Architecture (état actuel)
+# HexGL — Architecture
 
 Document descriptif, établi par lecture du code. Il ne contient ni recommandation ni plan de correction. Les numéros de ligne correspondent à l'état du dépôt au moment de la rédaction.
 
