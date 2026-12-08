@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read                      # Lire le dépôt
+  actions: read                       # Retrouver l'artefact uploadé
   pages: write                        # Publier sur GitHub Pages
   id-token: write                     # Authentifier le déploiement
 
