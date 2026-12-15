@@ -1,6 +1,6 @@
 # HexGL — Architecture (état actuel)
 
-Document descriptif de l'état du dépôt à la date du 2026-12-15. Il décrit uniquement ce qui existe aujourd'hui. Aucun fichier du projet n'a été modifié pour le produire ; seul ce fichier a été créé.
+Document descriptif de l'état du dépôt à la date du 2026-12-15. Il décrit uniquement ce qui existe aujourd'hui. Aucun fichier du projet n'a été modifié pour le produire ; seul ce fichier a été créé. Mise à jour : lot 001 (branding ACME de l'écran d'accueil), implémenté et non commité (§4.7, §5.2, §8.6, §8.7).
 
 Légende des preuves :
 - **[exec]** : constaté en exécutant l'application ou les tests (navigateur headless Chrome, serveur statique local sur `http://127.0.0.1:8080`).
@@ -103,7 +103,8 @@ Dépendances externes au dépôt : Google Analytics (`ga.js`, compte `UA-2627452
 | `textures/` | Textures en qualité réduite (quality 0 et 1) : hud, particles, ships, skybox `dawnclouds`, tracks, bonus, `checker.png` |
 | `textures.full/` | Mêmes chemins, textures pleine résolution, avec normal et specular (qualité 2 et 3) |
 | `audio/` | `bg.ogg`, `boost.ogg`, `crash.ogg`, `destroyed.ogg`, `wind.ogg` (+ `LICENSE`) |
-| `css/` | `multi.css`, `fonts.css`, `touchcontroller.css`, polices BebasNeue, images d'aide `help-0..3.png`, visuels mobiles, `title.png`, `bg.jpg` |
+| `css/` | `multi.css`, `fonts.css`, `touchcontroller.css`, polices BebasNeue, images d'aide `help-0..3.png`, visuels mobiles, `title.png`, `bg.jpg`. `title.png` et `bg.jpg` ne s'affichent plus sur l'accueil (surchargés par `branding/`), mais `multi.css` les référence encore. |
+| `branding/` | `acme.css` (surcharge visuelle de l'écran d'accueil) et `logo-acme.png` (copie de `formation/identite/logo.png`). Voir §4.7. |
 | `replays/cityscape-casual/` | Données de replay. Aucune référence dans le code : le mode `replay` lit `localStorage`, pas ce dossier [lecture]. |
 | `icon_*.png`, `favicon.png`, `image.png` absent | Icônes. `index.html` référence `http://hexgl.bkcore.com/image.png` en Open Graph, fichier absent du dépôt. |
 
@@ -122,10 +123,30 @@ Dépendances externes au dépôt : Google Analytics (`ga.js`, compte `UA-2627452
 | Dossier | Contenu |
 |---|---|
 | `formation/tests/` | Suite QUnit (voir §6) |
-| `formation/tickets/company-event.md` | Ticket de personnalisation de l'écran d'accueil pour un événement client (logo, couleurs, nom, message). Demande, pas une implémentation. Le PDF de charte et le logo fournis n'ont pas été ouverts pour ce document. |
+| `formation/tickets/company-event.md` | Ticket de personnalisation de l'écran d'accueil pour un événement client (logo, couleurs, nom, message). Implémenté par le lot 001 (voir §4.7 et §8.6). Spec et plan : `work/001-company-event-acme/`. |
 | `formation/identite/` | `charte_graphique_acme.pdf`, `logo.png` |
 | `cache.appcache` | Manifeste de cache hors-ligne (voir §8) |
 | `package.zip`, `package.webapp` | Paquet d'application Firefox OS |
+
+### 4.7 Branding événementiel (ACME) [lecture]
+
+Lot 001 : écran d'accueil (`#step-1`) uniquement. Gameplay, JavaScript du menu, étapes 2 à 5 et crédits inchangés.
+
+| Élément | Rôle |
+|---|---|
+| `branding/acme.css` | Chargé par `index.html` après `css/multi.css`. Surcharge le fond (dégradé `#08090D` → `#7628FF`), `#title`, le menu et « Start ». Valeurs de référence en commentaire d'en-tête. |
+| `branding/logo-acme.png` | Logo ACME (2172×724 px), copie de `formation/identite/logo.png`. |
+| Bloc `BRANDING` de `index.html` | Dans `#title` : `<img alt="ACME">` sur un panneau blanc, et le message d'accueil. |
+
+- **Retrait** : supprimer la `<link>` vers `branding/acme.css` rétablit l'apparence HexGL (le bloc `BRANDING` du HTML est à retirer en plus).
+- **Point de configuration** : visuel dans `branding/acme.css`, logo et textes dans le bloc `BRANDING`. Aucun JavaScript de marque.
+- **Décisions techniques** :
+  - surcharge par feuille dédiée, `multi.css` non modifié ;
+  - valeurs en dur, sans variables CSS (compatibilité legacy) ;
+  - panneau blanc sous le logo, qui est en bleu marine et illisible sur fond sombre ;
+  - animations `animbg` et `anim` retirées sur `#global` et `#title` : leur décalage découvrirait le fond du `body` ;
+  - bordure blanche sur « Start », dont le violet se distingue mal du fond violet.
+- Aucune nouvelle commande, aucune dépendance. Les tests QUnit ne couvrent pas ce rendu.
 
 ---
 
@@ -144,6 +165,10 @@ Dépendances externes au dépôt : Google Analytics (`ga.js`, compte `UA-2627452
 - **Ordre de chargement des scripts** dans `index.html` : toute dépendance implicite entre fichiers (`bkcore.Utils`, `bkcore.Timer`, `THREE.ShaderExtras`) dépend de cet ordre.
 - **Deux qualités d'assets** avec deux jeux de chemins codés en dur dans `Cityscape.js` (`textures/` et `textures.full/`), et des chemins de textures non vérifiés pour `textures.full/`.
 - **Options codées en dur** : URLs de partage (`hexgl.bkcore.com`), compte analytics, cartes de contrôle en dur (pixels de `collision.png`).
+- **Surcharges du branding** [lecture] :
+  - `branding/acme.css` doit rester chargé après `css/multi.css`.
+  - `#menu div` (id + élément) l'emporte sur `#start` (id seul) : pour styler « Start », il faut `#menu #start`. Le `!important` de `#start:hover` dans `multi.css` n'est surclassé que par un sélecteur plus spécifique chargé plus tard.
+  - La règle `html, body` de `acme.css` fixe le fond à `#08090D` pour toutes les étapes. `#step-4` n'a pas de fond propre : sans effet si le canevas couvre l'écran, non vérifié.
 
 ---
 
@@ -168,7 +193,7 @@ Page `formation/tests/index.html` ouverte dans Chrome headless : **4 tests, 7 as
 - Menu de `launch.js` : cycle des valeurs au clic (voir §8, confirmé).
 
 ### 6.3 Non testables sans navigateur complet
-Rendu Three.js, `Loader`, `HUD` (canevas), `ShipControls` (physique couplée au rendu), contrôleurs tactile / orientation / manette / Leap.
+Rendu Three.js, `Loader`, `HUD` (canevas), `ShipControls` (physique couplée au rendu), contrôleurs tactile / orientation / manette / Leap, rendu CSS de l'écran d'accueil (branding, §4.7).
 
 ---
 
@@ -238,4 +263,11 @@ Rendu Three.js, `Loader`, `HUD` (canevas), `ShipControls` (physique couplée au 
 - **`ci-chrome.bat`** : la détection `findstr /R /C:"data-test-status=.pass."` cherche dans tout le fichier HTML dumpé, pas seulement l'attribut de `<html>` (le script `.sh` isole la balise `<html>`).
 
 ### 8.6 Ticket en attente
-- `formation/tickets/company-event.md` : personnalisation de l'écran d'accueil (logo, couleurs, nom, message) **sans modifier le gameplay**. Aucun changement correspondant n'est présent dans `index.html` ni `launch.js` à ce jour [lecture].
+- `formation/tickets/company-event.md` : personnalisation de l'écran d'accueil (logo, couleurs, nom, message) **sans modifier le gameplay**. Implémenté dans `index.html` (une `<link>` et le bloc `BRANDING`) et `branding/` ; `launch.js` est inchangé. Non commité, en attente de validation visuelle du demandeur [lecture]. Voir §4.7.
+
+### 8.7 Limites connues du branding [lecture]
+- L'identité HexGL reste visible hors de l'accueil et dans les métadonnées : `<title>` et balises Open Graph, favicon, écran d'aide (étape 2), barre de chargement (étape 3), crédits.
+- Possible chevauchement du logo et du message avec le menu sur les écrans de faible hauteur (par exemple 640×360). Estimé par calcul, jamais observé.
+- Le rendu de l'accueil n'est couvert par aucun test automatique : la suite QUnit ne charge pas le CSS.
+- Captures de référence : `formation/tests/captures/ecran-accueil-reference.png` montre toujours l'ancien écran HexGL. À régénérer après validation (`CLAUDE.md`).
+- Points non confirmés par le demandeur : logo officiel (la charte cite `training/acme-logo.png`), formulation du message, retrait du titre HexGL. Détail dans `work/001-company-event-acme/spec.md` (§8).

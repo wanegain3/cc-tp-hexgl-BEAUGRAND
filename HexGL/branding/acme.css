@@ -1,0 +1,109 @@
+/*
+ * Branding ACME — écran d'accueil (étape 1).
+ * Chargé après css/multi.css : il surcharge ses styles sans le modifier.
+ * Pour retirer le branding : supprimer la <link> vers ce fichier dans index.html.
+ *
+ * Valeurs de référence (charte graphique ACME) :
+ *   fond          #08090D -> #7628FF
+ *   texte         #FFFFFF
+ *   accent survol #00C4E8
+ *   bouton Start  #7628FF -> #315BFF
+ *   panneau logo  #FFFFFF
+ * Texte et logo : bloc BRANDING de index.html.
+ */
+
+html, body {
+  background: #08090D;
+}
+
+/* Fond en dégradé, sans animation (elle décalerait le fond et laisserait voir le body). */
+#global {
+  background: #08090D;
+  background: -webkit-linear-gradient(315deg, #08090D 0%, #7628FF 100%);
+  background: linear-gradient(135deg, #08090D 0%, #7628FF 100%);
+  -webkit-animation: none;
+  -moz-animation: none;
+  -o-animation: none;
+  animation: none;
+}
+
+/* Zone du logo et du message : plus d'image HexGL, plus d'animation. */
+#title {
+  background: none;
+  -webkit-animation: none;
+  -moz-animation: none;
+  -o-animation: none;
+  animation: none;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* Panneau blanc : support du logo (le logo est en bleu marine, illisible sur fond sombre). */
+#title .brand-panel {
+  box-sizing: border-box;
+  width: 80%;
+  max-width: 480px;
+  padding: 20px;
+  background: #FFFFFF;
+  border-radius: 24px;
+}
+
+/* Le texte alternatif « ACME » s'affiche sur le panneau blanc si le logo ne charge pas. */
+#title .brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #08090D;
+  font-size: 2em;
+  text-align: center;
+}
+
+#title .brand-message {
+  margin: 24px 0 0 0;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 2.2em;
+  color: #FFFFFF;
+}
+
+/* Menu : texte blanc, sans bande translucide (gris moyen sur fond sombre) ni lueur. */
+#menu {
+  color: #FFFFFF;
+}
+
+#menu div {
+  background: none;
+  text-shadow: none;
+}
+
+#menu div:hover {
+  color: #00C4E8;
+}
+
+/*
+ * Start : dégradé événementiel, texte blanc. Le violet du bouton se distingue mal du fond
+ * (contraste de 2 à 3:1 selon la position), d'où la bordure blanche (12:1 ou plus avec le fond).
+ * Sélecteur #menu #start : plus spécifique que "#menu div", qui impose sinon son fond.
+ */
+#menu #start {
+  box-sizing: border-box;
+  width: 70%;
+  margin: 0 auto;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-radius: 0.5em;
+  background: #7628FF;
+  background: -webkit-linear-gradient(left, #7628FF 0%, #315BFF 100%);
+  background: linear-gradient(to right, #7628FF 0%, #315BFF 100%);
+}
+
+/* Ce !important surclasse celui de multi.css (#start:hover) : spécificité plus haute, chargé plus tard. */
+#menu #start:hover {
+  color: #FFFFFF !important;
+  border-color: #00C4E8;
+}
